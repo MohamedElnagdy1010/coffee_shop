@@ -1,8 +1,11 @@
 // ignore_for_file: file_names
 
 import 'package:coffee_shop/components/drinks.dart';
-import 'package:coffee_shop/drinks_details.dart';
+
 import 'package:coffee_shop/modle.dart';
+import 'package:coffee_shop/screens/drinks_details.dart';
+import 'package:coffee_shop/shared/appbarwidget.dart';
+import 'package:coffee_shop/shared/costomdrawer.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatefulWidget {
@@ -18,23 +21,28 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       //backgroundColor: const Color.fromARGB(255, 112, 59, 59),
+      drawer:
+      
+      Costomdrawer(),
+      appBar: Appbarwidget(title: "Home page",),
       body: Container(
         decoration: BoxDecoration(
-      gradient:  RadialGradient(
-      colors: [Colors.brown.shade200, Colors.brown.shade800],
-      center: Alignment.center,
-      radius: 0.8,
-    ),
-    ),
-        
+          gradient: RadialGradient(
+            colors: [Colors.brown.shade200, Colors.brown.shade800],
+            center: Alignment.center,
+            radius: 0.8,
+          ),
+        ),
+
         child: Padding(
-          padding: const EdgeInsets.all(10.0),
+          padding: const EdgeInsets.all(5.0),
           child: Column(
             children: [
               SizedBox(height: 50),
-        
+
               Expanded(
                 child: ListView.builder(
+
                   controller: controller,
                   itemCount: DrinkModle.drinks.length,
                   itemBuilder: (context, index) {
@@ -50,12 +58,17 @@ class _HomeViewState extends State<HomeView> {
                         return Transform.scale(
                           scale: 1 - (offset * 0.2),
                           child: GestureDetector(
-                            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (c)=> DrinksDetails())),
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (c) => DrinksDetails(drink: drink),
+                              ),
+                            ),
+
                             child: Drinks(
-                              
                               image: drink.image,
                               name: drink.name,
-                              title: drink.title,
+                              title: drink.shortTitle,
                             ),
                           ),
                         );

@@ -22,7 +22,7 @@ class Drinks extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 15,
-              ), // استخدم BorderRadius هنا
+              ), 
             ),
             child: Container(
               decoration: BoxDecoration(

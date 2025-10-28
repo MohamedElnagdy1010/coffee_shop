@@ -1,77 +1,58 @@
+import 'package:coffee_shop/provider/cart.dart';
+import 'package:coffee_shop/screens/theorders.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class Countaty extends StatefulWidget {
-  const Countaty({super.key});
+class AddToCart extends StatefulWidget {
+  const AddToCart({super.key});
 
   @override
-  State<Countaty> createState() => _CountatyState();
+  State<AddToCart> createState() => _AddToCartState();
 }
 
-class _CountatyState extends State<Countaty> {
-  int counter = 0;
+class _AddToCartState extends State<AddToCart> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(right: 20),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.brown.shade500,
-        borderRadius: BorderRadius.circular(100),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          GestureDetector(
-            onTap: () {
-              setState(() {
-                counter++;
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(5.0),
-              child: Container(
-                width: 30,
-                height: 25,
-                child: Text(
-                  "+",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700,color: const Color.fromARGB(255, 231, 226, 226)),
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(5.0),
-            child: Container(
-              width: 30,
-              height: 25,
-              child: Text(
-                "$counter",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700,color: const Color.fromARGB(255, 231, 226, 226)),
-              ),
-            ),
-          ),
-          GestureDetector(
-            onTap: () {
-              setState(() {
-                counter == 0 ? counter : counter--;
-              });
-            },
-            child: Container(
-              width: 50,
-              height: 25,
-              child: Text(
-                "-",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700,color: const Color.fromARGB(255, 231, 226, 226)),
-              ),
-            ),
-          ),
-
-          //
-        ],
-      ),
-    );
+    return   Positioned(
+              left: 70,
+              right: 70,
+              bottom: 0,
+              child:
+              
+           Consumer<Cart>(
+  builder: ((context, classInstancee, child) {
+  return      ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 197, 167, 76),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 15, horizontal: 30),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      elevation: 6,
+                    ),
+                    onPressed: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (context) => TheOrders(),
+                        ),
+                      );
+                      
+                    },
+                    icon: const Icon(Icons.shopping_cart, color: Colors.black),
+                    label: Text(
+                      "Add to Cart (€ ${classInstancee.price})",
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: Colors.black,
+                      ),
+                    ),
+                  )
+            ;
+})),
+            )
+        ;
   }
 }
